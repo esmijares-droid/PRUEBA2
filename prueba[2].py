@@ -42,6 +42,60 @@ def agregar_mascota(mascotas):
     else:
         print("ERROR : debe ser valor numerico ")
 
+
+def agregar_tratamiento(tratamientos):
+    cod_tratamiento = input("ingrese codigo del tratamiento: ")
+    if validar_codigo(cod_tratamiento):
+        cod_tratamiento = int(cod_tratamiento)
+        nom_tratamiento = input("ingrese nombre del tratamiento")
+        dato_tratamiento = {"tratamiento": nom_tratamiento}
+        tratamientos[cod_tratamiento] = dato_tratamiento
+        return tratamientos
+    else:
+        print("ERROR: codigo invalido, debe ser entero")
+
+
+def registrar_costos(mascotas,tratamientos,mascota_tratamiento):
+    cod_mascota = input("ingrese codigo de la mascota: ")
+    if validar_codigo(cod_mascota):
+        cod_mascota = int(cod_mascota)
+        mascota_existe = False 
+        for codigo_mascota in mascotas.keys():
+            if codigo_mascota == cod_mascota:
+               mascota_existe = True 
+        if mascota_existe:
+            cod_tratamiento = input("ingrese codigo del tratamiento: ")
+            if validar_codigo(cod_tratamiento):
+                cod_tratamiento = int(cod_tratamiento)
+                tratamiento_existe = False
+                for codigo_tratamiento in tratamientos.keys():
+                    if codigo_tratamiento == cod_tratamiento:
+                        tratamiento_existe = True
+                if tratamiento_existe:
+                    costos = []
+                    continuar = "s"
+                    while continuar == "s":
+                        try: 
+                          costo = int(input("ingrese costo tratamientos $: "))
+                          if 1 <= costo <= 450000:
+                              costos.append(costo)
+                              continuar = input("desea continuar ? (s/n) ")
+                          else:
+                              print("ERROR: valor excesivo debe estar en rango 1 - 450000")
+                        except:
+                            print("ERROR: DEBE SER VALOR NUMERICO ")
+                    clave = str(cod_mascota)+"-"+str(cod_tratamiento)
+                    mascota_tratamiento[clave] = costos
+                else:
+                    print("TRATAMIENTO NO REGISTRADO")   
+            else:
+                print("CODIGO TRATAMIENTO NO EXISTENTE")
+        else:
+            print("MASCOTA NO RESGISTRADA")           
+    else:
+        print("CODIGO MASCOTA NO VALIDO")              
+    return mascota_tratamiento      
+
 # programa principal
 
 opcion = 0
@@ -52,3 +106,9 @@ while opcion != 5:
         case 1:
             mascotas = agregar_mascota(mascotas)
             print(mascotas)        
+        case 2:
+            tratamientos = agregar_tratamiento(tratamientos)
+            print(tratamientos)
+        case 3:
+            mascota_tratamiento = registrar_costos(mascotas,tratamientos,mascota_tratamiento)
+            print(mascota_tratamiento)     
