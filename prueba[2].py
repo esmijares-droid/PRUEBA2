@@ -96,6 +96,36 @@ def registrar_costos(mascotas,tratamientos,mascota_tratamiento):
         print("CODIGO MASCOTA NO VALIDO")              
     return mascota_tratamiento      
 
+
+def registrar_gastos(mascotas,mascota_tratamiento):
+    cod_mascota = input("ingrese codigo de la mascota: ")
+    if validar_codigo(cod_mascota):
+        cod_mascota = int(cod_mascota)
+        mascota_existe = False 
+        for codigo_mascota in mascotas.keys():
+            if codigo_mascota == cod_mascota:
+               mascota_existe = True 
+        if mascota_existe:
+            suma_gasto = 0
+
+            for clave in mascota_tratamiento.keys():
+                datos = clave.split("-")
+                codigo = int(datos[0])
+
+                if codigo == cod_mascota:
+                    costos = mascota_tratamiento[clave]
+
+                    for costo in costos:
+                        suma_gasto += costo
+                else:
+                    print("ERROR: NO HAY PRECIOS REGISTRADOS")
+        else:
+            print("MASCOTA NO RESGISTRADA")                   
+    else:
+        print("CODIGO MASCOTA NO VALIDO")
+    return suma_gasto       
+
+
 # programa principal
 
 opcion = 0
@@ -112,3 +142,10 @@ while opcion != 5:
         case 3:
             mascota_tratamiento = registrar_costos(mascotas,tratamientos,mascota_tratamiento)
             print(mascota_tratamiento)     
+        case 4: 
+            suma_gasto = registrar_gastos(mascotas,mascota_tratamiento)
+
+            if suma_gasto != None:
+                print(f"gasto total del tratamiento:", (suma_gasto))
+        case 5:
+            print("GRACIAS POR USAR EL PROGRAMA VUELVA PRONTO")    
